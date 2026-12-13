@@ -1,0 +1,54 @@
+# Dependencies / build
+node_modules/
+dist/
+coverage/
+
+# Secrets & local env (NEVER commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.p12
+*credentials*
+credentials.json
+**/secrets/
+
+# Wrangler / Cloudflare local state
+.wrangler/
+.tmp-wrangler-tail.*
+
+# Scratch / mobile preview / temp artifacts
+.tmp-img/
+.tmp-mobile-preview/
+artifacts/
+tmp*.json
+*.tmp.json
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.local.json
+
+# Cursor agent private briefs (local only — not for the repo)
+.cursor/alerts-agent-brief.md
+
+# Probe / scrape junk (keep repo root clean)
+wp*.html
+wp*.json
+login*.html
+myacc.html
+reg.html
+emtmp.html
+jar.txt
+cfed.json
+users.json
+deploy-out.txt
+
+# La copia publica fuentes; el bundle se regenera localmente.
+worker/embedded-web.js
+.dev.vars*
+!.env.example

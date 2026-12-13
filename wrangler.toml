@@ -1,0 +1,13 @@
+name = "canastapy-copia-local"
+main = "worker/index.js"
+compatibility_date = "2025-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+# Esta copia no configura dominios, horarios, KV ni IA de producción.
+[vars]
+INGEST_DEMO_MODE = "true"
+CORS_ORIGINS = "http://127.0.0.1:8787,http://localhost:8787"
+CONFIRM_PUBLIC_WRITES = "false"
+ALERTS_ENABLED = "false"
+ALERTS_DEMO = "true"

@@ -1,0 +1,25 @@
+{
+  "name": "canasta-py",
+  "version": "0.1.2",
+  "private": true,
+  "description": "Comparador de precios de supermercados online en Paraguay",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run embed && wrangler dev --local --ip 127.0.0.1",
+    "embed": "node scripts/embed-web.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test worker/lib/*.test.js worker/connectors/*.test.js",
+    "test:match": "node --test worker/lib/matchRegression.test.js worker/lib/price.test.js worker/lib/synonyms.test.js worker/lib/imageSearch.test.js worker/lib/googleImageSearch.test.js worker/lib/productPage.test.js worker/lib/aiMatch.test.js",
+    "embed-web": "node scripts/embed-web.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260714.1",
+    "png-to-ico": "^3.0.2",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.24.0"
+  },
+  "dependencies": {
+    "@pushforge/builder": "^2.0.5"
+  }
+}

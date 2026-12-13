@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <script>
+      /* Zoom lock early (before deferred app.js). Chrome + Safari mobile. */
+      (function () {
+        if (window.__canastaZoomLock) return;
+        window.__canastaZoomLock = true;
+        var opts = { passive: false, capture: true };
+        var viewportContent =
+          "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";
+        function isCoarseMobile() {
+          try {
+            if (window.matchMedia("(pointer: coarse)").matches) return true;
+            if (window.matchMedia("(hover: none) and (max-width: 900px)").matches)
+              return true;
+          } catch (err) {}
+          return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+        }
+        function reinstateViewport() {
+          var meta = document.querySelector('meta[name="viewport"]');
+          if (meta) meta.setAttribute("content", viewportContent);
+        }
+        ["gesturestart", "gesturechange", "gestureend"].forEach(function (type) {
+          document.addEventListener(
+            type,
+            function (e) {
+              e.preventDefault();
+            },
+            opts,
+          );
+        });
+        function blockMultiTouch(e) {
+          if (e.touches && e.touches.length > 1) e.preventDefault();
+        }
+        document.addEventListener("touchstart", blockMultiTouch, opts);
+        document.addEventListener("touchmove", blockMultiTouch, opts);
+        var lastTouchEnd = 0;
+        document.addEventListener(
+          "touchend",
+          function (e) {
+            var now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+          },
+          opts,
+        );
+        document.addEventListener(
+          "wheel",
+          function (e) {
+            if (e.ctrlKey && isCoarseMobile()) e.preventDefault();
+          },
+          opts,
+        );
+        if (isCoarseMobile()) {
+          reinstateViewport();
+          window.addEventListener("orientationchange", reinstateViewport);
+          var vv = window.visualViewport;
+          if (vv) {
+            var last = vv.scale;
+            vv.addEventListener("resize", function () {
+              if (Math.abs(vv.scale - 1) > 0.01 || Math.abs(vv.scale - last) > 0.01) {
+                reinstateViewport();
+                last = vv.scale;
+              }
+            });
+          }
+        }
+      })();
+    </script>
+    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CanastaPY" />
+    <meta
+      name="description"
+      content="CanastaPY — comparador de precios online. Compará Superseis, Stock, Casa Rica, Fortis, Areté, San Cayetano, Supermas, Los Jardines, Biggie y Salemma en Paraguay."
+    />
+    <title>CanastaPY — comparador de precios online</title>
+
+    <!-- Open Graph / WhatsApp / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PY" />
+    <meta property="og:site_name" content="CanastaPY" />
+    <meta property="og:url" content="https://www.canastapy.com/" />
+    <meta property="og:title" content="CanastaPY — comparador de precios online" />
+    <meta
+      property="og:description"
+      content="Compará precios de 10 supermercados online en Paraguay: Superseis, Stock, Casa Rica, Fortis, Areté, San Cayetano, Supermas, Los Jardines, Biggie y Salemma."
+    />
+    <meta
+      property="og:image"
+      content="https://www.canastapy.com/img/og-share.jpg?v=4"
+    />
+    <meta property="og:image:secure_url" content="https://www.canastapy.com/img/og-share.jpg?v=4" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="CanastaPY — comparador de precios online" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CanastaPY — comparador de precios online" />
+    <meta
+      name="twitter:description"
+      content="Compará precios de supermercados online en Paraguay."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.canastapy.com/img/og-share.jpg?v=4"
+    />
+
+    <link rel="icon" href="/favicon.ico?v=7" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png?v=7" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=7" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=7" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://www.canastapy.com/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CanastaPY",
+        "url": "https://www.canastapy.com/",
+        "description": "Comparador de precios online de supermercados en Paraguay. Compará Superseis, Stock, Casa Rica, Fortis, Areté, San Cayetano, Supermas, Los Jardines, Biggie y Salemma.",
+        "applicationCategory": "ShoppingApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "PYG"
+        },
+        "inLanguage": "es-PY",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Paraguay"
+        }
+      }
+    </script>
+
+    <script src="/disclaimer-boot.js?v=8"></script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/mulish-700-latin.woff2?v=1"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css?v=185" />
+    <script src="/font-loader.js?v=3" defer></script>
+    <noscript>
+      <link rel="stylesheet" href="/fonts/fonts.css?v=1" />
+    </noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="top-start">
+        <nav class="nav" aria-label="Principal">
+          <button type="button" class="nav-btn" data-view="home" aria-current="page">Inicio</button>
+          <button type="button" class="nav-btn" data-view="stats">Mercado</button>
+          <button type="button" class="nav-btn" data-view="mylist">
+            Mi lista <span id="mylist-count" class="badge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-btn" id="nav-alerts" data-view="alerts" hidden>
+            Notificaciones <span id="alerts-nav-badge" class="badge" hidden>0</span>
+          </button>
+        </nav>
+      </div>
+      <button type="button" class="nav-btn top-about" id="nav-about" data-view="about">
+        Propósito
+      </button>
+      <div class="top-account" id="top-account" hidden>
+        <span id="nav-pro-chip" class="pro-chip" hidden>Pro</span>
+        <button type="button" class="nav-btn" id="nav-account" data-view="account">Cuenta</button>
+        <button type="button" class="nav-btn" id="nav-admin" data-view="account" hidden>Admin</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="view-home" class="view">
+        <!-- Mobile hub (logged-in): large tiles for visibility -->
+        <div class="mobile-hub" id="mobile-hub" hidden>
+          <header class="mobile-hub-brand">
+            <img
+              class="mobile-hub-mark"
+              src="/img/canasta-basket.png"
+              alt=""
+              width="72"
+              height="72"
+              decoding="async"
+            />
+            <p class="mobile-hub-name">CanastaPY</p>
+            <p class="mobile-hub-tagline">Comparador de precios online</p>
+          </header>
+          <div class="mobile-hub-greet">
+            <div class="mobile-hub-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="36" height="36" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-3.6 0-6.75 1.8-6.75 4.05V20h13.5v-1.7c0-2.25-3.15-4.05-6.75-4.05Z"
+                />
+              </svg>
+            </div>
+            <h2 class="mobile-hub-hello" id="mobile-hub-hello">Hola!</h2>
+            <p class="mobile-hub-meta" id="mobile-hub-meta"></p>
+          </div>
+          <nav class="mobile-hub-grid" aria-label="Accesos rápidos">
+            <button type="button" class="mobile-hub-tile" data-hub="search">
+              <span class="mobile-hub-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>
+              </span>
+              <span class="mobile-hub-tile-label">Buscar</span>
+            </button>
+            <button type="button" class="mobile-hub-tile" data-view="stats">
+              <span class="mobile-hub-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M3.5 18.5h17v2h-17Zm1.5-2.5 4-5 3.2 4.2 4.3-6.2L21 14.5v2H5Z"/></svg>
+              </span>
+              <span class="mobile-hub-tile-label">Mercado</span>
+            </button>
+            <button type="button" class="mobile-hub-tile" data-view="mylist">
+              <span class="mobile-hub-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M7 4h10l1 2h3v2h-1.1l-1.7 10.1A2 2 0 0 1 16.2 20H7.8a2 2 0 0 1-2-1.9L4.1 8H3V6h3l1-2Zm1.2 6-.7 4h9l-.7-4H8.2Z"/></svg>
+              </span>
+              <span class="mobile-hub-tile-label">Mi lista</span>
+            </button>
+            <button type="button" class="mobile-hub-tile" data-view="alerts" id="mobile-hub-alerts">
+              <span class="mobile-hub-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5-6.7V3.5a2 2 0 1 0-4 0v.8A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+              </span>
+              <span class="mobile-hub-tile-label">Avisos</span>
+            </button>
+            <button type="button" class="mobile-hub-tile" data-view="receipts">
+              <span class="mobile-hub-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M6 2h12a1 1 0 0 1 1 1v19l-3-1.5L13 22l-3-1.5L7 22l-2-1.5V3a1 1 0 0 1 1-1Zm2 5v2h8V7H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/></svg>
+              </span>
+              <span class="mobile-hub-tile-label">Facturas</span>
+            </button>
+            <button type="button" class="mobile-hub-tile" data-view="account">
+              <span class="mobile-hub-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M19.14 12.94a7.1 7.1 0 0 0 .05-.94 7.1 7.1 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 1h-3.8a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 7.48a.5.5 0 0 0 .12.64l2.03 1.58c-.03.31-.05.62-.05.94s.02.63.05.94L2.82 14.16a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.8a.5.5 0 0 0 .5-.42l.36-2.54c.58-.22 1.13-.54 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/></svg>
+              </span>
+              <span class="mobile-hub-tile-label">Cuenta</span>
+            </button>
+          </nav>
+          <p class="mobile-hub-help">
+            ¿No encontrás lo que necesitás?
+            <button type="button" class="mobile-hub-help-link" data-support-open>¡Contactanos!</button>
+          </p>
+        </div>
+
+        <div class="hero" id="home-hero">
+          <button type="button" class="mobile-search-back" id="mobile-search-back" hidden>
+            ← Menú
+          </button>
+          <h1 class="sr-only">CanastaPY — comparador de precios online</h1>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/img/canasta-py-logo-720.webp?v=6 720w, /img/canasta-py-logo-1040.webp?v=6 1040w"
+              sizes="(max-width: 900px) 280px, 520px"
+            />
+            <img
+              class="brand-logo"
+              src="/img/canasta-py-logo-720.png?v=6"
+              srcset="/img/canasta-py-logo-720.png?v=6 720w, /img/canasta-py-logo-1040.png?v=6 1040w"
+              sizes="(max-width: 900px) 280px, 520px"
+              alt="CanastaPY — comparador de precios online"
+              width="560"
+              height="280"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <p class="hero-title">¿Dónde está más barato?</p>
+          <p class="hero-sub">
+            Buscá en 10 supermercados de Paraguay. Elegí el producto y compará precios.
+          </p>
+          <div class="home-mercado-entry">
+            <button type="button" class="home-mercado-btn" data-view="stats">
+              Mercado
+            </button>
+          </div>
+          <form id="search-form" class="search" autocomplete="off">
+            <label class="sr-only" for="q">Buscar producto</label>
+            <div class="search-field">
+              <input
+                id="q"
+                name="q"
+                type="search"
+                maxlength="80"
+                placeholder="Ej: leche, arroz, yerba…"
+                required
+                minlength="2"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="suggest-list"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                autocomplete="off"
+              />
+              <ul
+                id="suggest-list"
+                class="suggest-list"
+                role="listbox"
+                aria-label="Sugerencias de búsqueda"
+                hidden
+              ></ul>
+            </div>
+            <button
+              type="button"
+              id="image-search-btn"
+              class="icon-btn"
+              aria-label="Buscar por foto del producto"
+              title="Buscar por foto del producto"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"
+                />
+              </svg>
+            </button>
+            <input id="image-input" type="file" accept="image/*" hidden />
+            <button type="submit">Buscar</button>
+          </form>
+          <div class="popular-searches" aria-labelledby="popular-searches-title">
+            <p id="popular-searches-title" class="popular-searches-title">Búsquedas populares</p>
+            <div class="popular-searches-list" role="list">
+              <span role="listitem">
+                <button type="button" class="popular-search-chip" data-popular-query="Yerba">Yerba</button>
+              </span>
+              <span role="listitem">
+                <button type="button" class="popular-search-chip" data-popular-query="Leche">Leche</button>
+              </span>
+              <span role="listitem">
+                <button type="button" class="popular-search-chip" data-popular-query="Aceite">Aceite</button>
+              </span>
+              <span role="listitem">
+                <button type="button" class="popular-search-chip" data-popular-query="Arroz">Arroz</button>
+              </span>
+              <span role="listitem">
+                <button type="button" class="popular-search-chip" data-popular-query="Carne">Carne</button>
+              </span>
+            </div>
+          </div>
+          <p id="search-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <section id="home-movers" class="home-movers" aria-labelledby="home-movers-title">
+          <div class="home-movers-head">
+            <div>
+              <h2 id="home-movers-title" class="section-title">Esta semana en el mercado</h2>
+              <p class="section-sub">Cambios en el precio más barato publicado online.</p>
+            </div>
+            <button type="button" class="ghost home-movers-more" data-view="stats">
+              Ver Mercado
+            </button>
+          </div>
+          <p id="home-movers-status" class="status home-movers-status" role="status" aria-live="polite">
+            Cargando movimientos…
+          </p>
+          <div id="home-movers-content" class="home-movers-content" hidden>
+            <section class="home-movers-group" aria-labelledby="home-movers-down-title">
+              <h3 id="home-movers-down-title" class="home-movers-group-title price-down">
+                Bajaron
+              </h3>
+              <div id="home-movers-down" class="home-movers-rail" role="list"></div>
+            </section>
+            <section class="home-movers-group" aria-labelledby="home-movers-up-title">
+              <h3 id="home-movers-up-title" class="home-movers-group-title price-up">Subieron</h3>
+              <div id="home-movers-up" class="home-movers-rail" role="list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="explore-panel" class="explore" hidden>
+          <h2 class="section-title">Resultados</h2>
+          <p id="explore-hint" class="section-sub">
+            Elegí un producto y comparalo en los supermercados.
+          </p>
+          <div id="explore-compare-out" class="totals explore-compare-out" hidden></div>
+          <div id="explore-list" class="explore-list"></div>
+        </section>
+      </section>
+
+      <section id="view-loading" class="view view-loading" hidden>
+        <div class="loading-stage" role="status" aria-live="polite" aria-busy="true">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/img/canasta-py-logo-720.webp?v=6 720w"
+              sizes="240px"
+            />
+            <img
+              class="loading-logo"
+              src="/img/canasta-py-logo-720.png?v=6"
+              srcset="/img/canasta-py-logo-720.png?v=6 720w"
+              sizes="240px"
+              alt="CanastaPY"
+              width="240"
+              height="120"
+              decoding="async"
+              loading="lazy"
+              fetchpriority="low"
+            />
+          </picture>
+          <div class="magnifier" aria-hidden="true">
+            <svg class="magnifier-svg" viewBox="0 0 120 120" width="120" height="120">
+              <circle class="magnifier-lens" cx="48" cy="48" r="28" fill="none" stroke-width="8" />
+              <line class="magnifier-handle" x1="70" y1="70" x2="102" y2="102" stroke-width="10" stroke-linecap="round" />
+              <circle class="magnifier-glint" cx="38" cy="38" r="6" />
+            </svg>
+            <div class="magnifier-scan"></div>
+          </div>
+          <h1 id="loading-title" class="loading-title">Buscando…</h1>
+          <p id="loading-query" class="loading-query"></p>
+          <p id="loading-message" class="loading-message">Preparando la búsqueda…</p>
+          <div class="progress" aria-hidden="true">
+            <div id="loading-bar" class="progress-bar"></div>
+          </div>
+          <p id="loading-hint" class="loading-hint">Esto puede tardar unos segundos</p>
+        </div>
+      </section>
+
+      <section id="view-product" class="view" hidden>
+        <button type="button" class="back" id="product-back" data-view="home">← Volver</button>
+        <h1 id="product-title" class="hero-title product-heading"></h1>
+        <p id="product-meta" class="hero-sub"></p>
+        <div class="product-actions">
+          <button type="button" id="add-to-basket" class="primary">Agregar a Mi lista</button>
+          <button type="button" id="product-share" class="ghost share-compare-btn" hidden>
+            Compartir comparación
+          </button>
+          <span id="add-to-basket-status" class="meta compare-list-status" hidden></span>
+        </div>
+        <div id="product-table" class="table-wrap"></div>
+      </section>
+
+      <section id="view-stats" class="view" hidden>
+        <h1 class="hero-title product-heading">Mercado</h1>
+        <p class="hero-sub">
+          Mercado de la canasta y de Mi lista: precio más barato por día y en qué súper. Verde = bajó · rojo = subió.
+          Los súpers se escanean por lotes a lo largo del día.
+        </p>
+        <div class="stats-controls">
+          <div class="range-tabs" id="stats-range" role="tablist" aria-label="Período">
+            <button type="button" class="range-tab" data-days="1">1D</button>
+            <button type="button" class="range-tab active" data-days="7">7D</button>
+            <button type="button" class="range-tab" data-days="14">14D</button>
+            <button type="button" class="range-tab" data-days="30">30D</button>
+            <button type="button" class="range-tab" data-days="365">1A</button>
+          </div>
+          <p id="stats-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="stats-toolbar">
+          <form class="stats-search" id="stats-search" role="search">
+            <label class="sr-only" for="stats-q">Buscar en el Mercado</label>
+            <div class="stats-search-field">
+              <input
+                type="search"
+                id="stats-q"
+                name="q"
+                placeholder="Buscar producto…"
+                autocomplete="off"
+                enterkeyhint="search"
+                maxlength="80"
+              />
+              <button
+                type="button"
+                class="stats-search-clear"
+                id="stats-search-clear"
+                hidden
+                aria-label="Limpiar búsqueda"
+              >
+                ×
+              </button>
+            </div>
+            <button type="submit" class="primary stats-search-btn">Buscar</button>
+          </form>
+          <div class="stats-category" id="stats-category-wrap">
+            <button
+              type="button"
+              class="stats-category-toggle"
+              id="stats-category-toggle"
+              aria-expanded="false"
+              aria-controls="stats-category-menu"
+              aria-haspopup="listbox"
+            >
+              <span class="stats-category-toggle-text">
+                <span class="stats-category-toggle-label">Categorías</span>
+                <span class="stats-category-toggle-value" id="stats-category-value">Todos</span>
+              </span>
+              <span class="stats-category-chevron" aria-hidden="true"></span>
+            </button>
+            <div
+              class="stats-category-menu"
+              id="stats-category-menu"
+              role="listbox"
+              aria-label="Categorías"
+              hidden
+            >
+              <button type="button" class="stats-category-option active" role="option" data-category="all" aria-selected="true">
+                Todos
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="almacen" aria-selected="false">
+                Almacén
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="frescos" aria-selected="false">
+                Frescos
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="lacteos" aria-selected="false">
+                Lácteos
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="carnicos" aria-selected="false">
+                Cárnicos
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="panaderia" aria-selected="false">
+                Panadería
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="bebidas" aria-selected="false">
+                Bebidas
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="limpieza" aria-selected="false">
+                Limpieza
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="higiene" aria-selected="false">
+                Higiene
+              </button>
+              <button type="button" class="stats-category-option" role="option" data-category="otros" aria-selected="false">
+                Otros
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="stats-list" class="stats-list"></div>
+      </section>
+
+      <section id="view-login" class="view login-view" hidden>
+        <div class="login-page">
+          <div class="login-hero" aria-hidden="true">
+            <img
+              class="login-hero-mark"
+              src="/img/canasta-basket.png"
+              alt=""
+              width="160"
+              height="160"
+              decoding="async"
+            />
+          </div>
+          <div class="login-stack">
+            <div class="mylist-gate-card">
+              <button type="button" class="mylist-gate-back" id="mylist-gate-home">
+                ← Volver al inicio
+              </button>
+              <p class="mylist-gate-brand">CanastaPY</p>
+              <h1 class="mylist-gate-title">Iniciar sesión</h1>
+              <p class="mylist-gate-sub" id="mylist-gate-sub">
+                Entrá para guardar productos en Mi lista y seguir el mejor precio.
+              </p>
+              <div id="mylist-auth-controls">
+                <button
+                  type="button"
+                  class="mylist-google-btn"
+                  id="auth-google"
+                  aria-label="Continuar con Google"
+                >
+                  <svg class="mylist-google-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                    />
+                  </svg>
+                  <span>Continuar con Google</span>
+                </button>
+                <p class="mylist-auth-divider" role="separator"><span>o con correo</span></p>
+                <form
+                  id="mylist-auth-form"
+                  name="login"
+                  class="mylist-auth-form"
+                  autocomplete="on"
+                >
+                  <div class="mylist-field">
+                    <label for="auth-email">Correo</label>
+                    <input
+                      id="auth-email"
+                      name="username"
+                      type="email"
+                      required
+                      maxlength="120"
+                      autocomplete="username"
+                      placeholder="tu@correo.com"
+                    />
+                  </div>
+                  <!-- Separate login/signup password inputs: a shared field that
+                       flips autocomplete=new-password poisons mobile “save/fill”
+                       heuristics. Inactive field is type=text + disabled. -->
+                  <div class="mylist-field" id="auth-password-login-field">
+                    <label for="auth-password-login">Contraseña</label>
+                    <input
+                      id="auth-password-login"
+                      name="password"
+                      type="password"
+                      required
+                      maxlength="72"
+                      autocomplete="current-password"
+                      placeholder="Tu contraseña"
+                    />
+                  </div>
+                  <label class="mylist-remember" id="auth-remember-wrap">
+                    <input type="checkbox" id="auth-remember" name="remember" />
+                    <span>Guardar mis datos en este dispositivo</span>
+                  </label>
+                  <div class="mylist-field" id="auth-password-signup-field" hidden>
+                    <label for="auth-password-signup">Contraseña</label>
+                    <input
+                      id="auth-password-signup"
+                      name="new-password"
+                      type="text"
+                      maxlength="72"
+                      autocomplete="off"
+                      disabled
+                      tabindex="-1"
+                      placeholder="Mínimo 6 caracteres"
+                    />
+                  </div>
+                  <div class="mylist-field" id="auth-password-signup-confirm-field" hidden>
+                    <label for="auth-password-signup-confirm">Confirmar contraseña</label>
+                    <input
+                      id="auth-password-signup-confirm"
+                      name="new-password-confirm"
+                      type="text"
+                      maxlength="72"
+                      autocomplete="off"
+                      disabled
+                      tabindex="-1"
+                      placeholder="Repetí la contraseña"
+                    />
+                  </div>
+                  <p id="auth-status" class="mylist-gate-status" role="status" aria-live="polite"></p>
+                </form>
+                <p class="mylist-gate-switch" id="auth-switch">
+                  <span id="auth-switch-label">¿No tenés cuenta?</span>
+                  <button type="button" id="auth-switch-btn" class="mylist-gate-switch-btn">
+                    Registrate
+                  </button>
+                </p>
+              </div>
+              <div id="auth-confirm-email" hidden>
+                <button type="button" class="mylist-gate-submit" id="auth-confirm-accept">
+                  Aceptar
+                </button>
+              </div>
+            </div>
+            <!-- Outside the frosted card: backdrop-filter / overflow on the card
+                 often kills the Turnstile iframe on iOS Chrome/Safari. -->
+            <div class="login-turnstile-dock" id="login-turnstile-dock">
+              <p class="login-turnstile-label">Verificación de seguridad</p>
+              <div
+                id="auth-turnstile"
+                class="auth-turnstile"
+                aria-label="Verificación de seguridad"
+              ></div>
+              <div class="login-action-row">
+                <button
+                  type="submit"
+                  class="mylist-gate-submit login-btn-primary"
+                  id="auth-submit"
+                  form="mylist-auth-form"
+                >
+                  Ingresar
+                </button>
+                <button
+                  type="button"
+                  class="login-btn-secondary"
+                  id="auth-register-btn"
+                >
+                  Registrarse
+                </button>
+              </div>
+              <p class="mylist-forgot-wrap" id="auth-forgot-wrap">
+                <button type="button" id="auth-forgot-btn" class="mylist-forgot-btn">
+                  ¿Olvidaste tu contraseña?
+                </button>
+              </p>
+            </div>
+            <div class="login-install" id="login-install">
+              <button type="button" class="login-install-btn" id="login-install-btn">
+                Instalar app
+              </button>
+              <p class="login-install-hint" id="login-install-hint" hidden></p>
+            </div>
+            <p class="login-brand-foot">CanastaPY</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-mylist" class="view" hidden>
+        <div id="mylist-restoring" class="mylist-restoring" hidden>
+          <p class="status">Cargando tu sesión…</p>
+        </div>
+
+        <div id="mylist-panel" class="mylist-panel" hidden>
+          <div class="mylist-toolbar">
+            <div>
+              <h1 class="hero-title product-heading">Mi lista</h1>
+              <p class="hero-sub">
+                Hasta 30 o 60 productos · precios del mercado · editable
+              </p>
+              <p class="mylist-receipts-jump">
+                <button type="button" class="text-link-btn" data-view="receipts">
+                  Analizar factura →
+                </button>
+              </p>
+            </div>
+            <div class="admin-refresh-actions mylist-refresh-actions">
+              <button
+                type="button"
+                class="ghost mylist-refresh-btn"
+                id="mylist-refresh"
+                title="Actualizar precios en vivo desde los súpers"
+                aria-busy="false"
+              >
+                <span class="mylist-refresh-spinner" aria-hidden="true"></span>
+                <span class="mylist-refresh-label">Actualizar</span>
+              </button>
+              <button type="button" class="ghost admin-refresh-stop" id="mylist-refresh-stop" hidden>
+                Detener
+              </button>
+            </div>
+          </div>
+          <div class="admin-refresh" id="mylist-refresh-progress" hidden>
+            <div class="admin-refresh-head">
+              <span class="admin-refresh-count" id="mylist-refresh-count">0 / 0</span>
+              <span class="admin-refresh-pct" id="mylist-refresh-pct">0%</span>
+            </div>
+            <div
+              class="admin-refresh-track"
+              id="mylist-refresh-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-labelledby="mylist-refresh-step"
+            >
+              <div class="admin-refresh-fill" id="mylist-refresh-fill"></div>
+            </div>
+            <p class="admin-refresh-step" id="mylist-refresh-step" role="status" aria-live="polite">
+              Preparando actualización…
+            </p>
+            <ul class="admin-refresh-log" id="mylist-refresh-log"></ul>
+          </div>
+
+          <div class="stats-controls">
+            <div class="range-tabs" id="mylist-range" role="tablist" aria-label="Período">
+              <button type="button" class="range-tab" data-days="7">7D</button>
+              <button type="button" class="range-tab" data-days="14">14D</button>
+              <button type="button" class="range-tab active" data-days="30">30D</button>
+              <button type="button" class="range-tab" data-days="365">1A</button>
+            </div>
+            <p id="mylist-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+          <div id="mylist-legacy-banner" class="mylist-legacy-banner" hidden></div>
+          <div id="mylist-list" class="stats-list"></div>
+        </div>
+      </section>
+
+      <section id="view-receipts" class="view" hidden>
+        <button type="button" class="back" data-view="home" id="receipts-back">← Volver</button>
+        <div id="receipts-card" class="receipts-card receipts-view-panel" hidden>
+          <div class="receipts-card-head">
+            <h1 class="hero-title product-heading">Analizar factura</h1>
+            <p class="hero-sub receipts-lead">
+              Subí una foto o captura de tu ticket del súper y calculamos cuánto podrías haber
+              ahorrado vs el mejor precio online. Los precios web pueden diferir del local.
+            </p>
+            <p id="receipts-quota" class="meta receipts-quota" hidden></p>
+          </div>
+          <div id="receipts-gate" class="receipts-gate" hidden>
+            <p class="meta">
+              Disponible con la <strong>prueba</strong> o el plan <strong>Pro</strong>. Activá el
+              acceso desde Notificaciones o mirá qué incluye cada plan.
+            </p>
+            <div class="receipts-actions">
+              <button type="button" class="primary receipts-action" data-welcome-open>
+                Ver planes
+              </button>
+            </div>
+          </div>
+          <div id="receipts-upload" class="receipts-upload" hidden>
+            <!-- Same pattern as búsqueda por foto: no capture= so the phone
+                 offers Cámara / Galería / Archivos in one native sheet. -->
+            <div class="receipts-actions">
+              <button type="button" class="primary receipts-action" id="receipts-pick">
+                Subir foto de la factura
+              </button>
+            </div>
+            <input id="receipts-file" type="file" accept="image/*" hidden />
+            <div id="receipt-turnstile" class="receipt-turnstile auth-turnstile" hidden></div>
+            <p id="receipts-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="admin-refresh" id="receipts-progress" hidden>
+            <div class="admin-refresh-head">
+              <span class="admin-refresh-count" id="receipts-progress-count">0 / 0</span>
+              <span class="admin-refresh-pct" id="receipts-progress-pct">0%</span>
+            </div>
+            <div
+              class="admin-refresh-track"
+              id="receipts-progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-labelledby="receipts-progress-step"
+            >
+              <div class="admin-refresh-fill" id="receipts-progress-fill"></div>
+            </div>
+            <p class="admin-refresh-step" id="receipts-progress-step" role="status" aria-live="polite">
+              Leyendo factura…
+            </p>
+            <ul class="admin-refresh-log" id="receipts-progress-log"></ul>
+          </div>
+          <div class="receipts-stop-row" id="receipts-stop-row" hidden>
+            <button type="button" class="ghost admin-refresh-stop" id="receipts-stop">
+              Detener y borrar
+            </button>
+          </div>
+          <div id="receipts-summary" class="receipts-summary" hidden></div>
+          <div id="receipts-lines" class="receipts-lines" hidden></div>
+          <div id="receipts-history" class="receipts-history" hidden></div>
+        </div>
+      </section>
+
+      <section id="view-alerts" class="view" hidden>
+        <div class="alerts-feed-head">
+          <h1 class="hero-title product-heading">Notificaciones</h1>
+          <p class="hero-sub">Avisos de precio de tu lista y activación en este dispositivo</p>
+        </div>
+
+        <div id="alerts-card" class="alerts-card" hidden>
+          <div class="alerts-card-head">
+            <h2 class="section-title">Alertas de precios</h2>
+            <p id="alerts-status-line" class="alerts-status-line meta">
+              Avisos en el teléfono cuando un producto de tu lista sube o baja de precio.
+            </p>
+          </div>
+          <div id="alerts-actions" class="alerts-actions"></div>
+          <p id="alerts-hint" class="alerts-hint meta" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="section-title alerts-feed-title">Historial</h2>
+        <p id="alerts-feed-status" class="status" role="status" aria-live="polite"></p>
+        <div id="alerts-feed-list" class="alerts-feed-list"></div>
+      </section>
+
+      <section id="view-account" class="view" hidden>
+        <h1 class="sr-only">Tu cuenta</h1>
+        <p id="account-hero-sub" class="sr-only">Cambiá tu contraseña.</p>
+        <p id="account-oauth-note" class="account-oauth-note" hidden>
+          Tu cuenta usa Google para iniciar sesión.
+        </p>
+
+        <div class="account-form">
+          <h2 class="section-title">Cuenta</h2>
+          <p>
+            <span>Correo electrónico:</span>
+            <strong id="account-email-current">No disponible</strong>
+          </p>
+          <button type="button" class="ghost account-logout-btn" id="nav-logout">
+            Cerrar sesión
+          </button>
+          <p class="meta">El correo de la cuenta no se puede cambiar.</p>
+        </div>
+
+        <!-- Trial / Pro: navy+red plan card (opposite of the free «Ver planes» CTA). -->
+        <div id="account-pro-card" class="account-form account-pro-card" hidden>
+          <p class="account-pro-eyebrow">Tu plan</p>
+          <h2 class="section-title account-pro-title" id="account-pro-title">Plan Pro</h2>
+          <p class="meta account-pro-copy" id="account-pro-copy"></p>
+        </div>
+
+        <!-- Shown only when logged-in without trial/Pro (after the one-time welcome). -->
+        <div id="account-plans-card" class="account-form account-plans-card" hidden>
+          <p class="account-plans-eyebrow">Tu plan</p>
+          <h2 class="section-title account-plans-title">Gratis vs Pro</h2>
+          <p class="meta account-plans-copy">
+            Todavía estás en el plan gratis. Mirá qué desbloquea la prueba de 30 días y Pro.
+          </p>
+          <button type="button" class="primary account-plans-cta" data-welcome-open>
+            Ver planes
+          </button>
+        </div>
+
+        <form id="account-password-form" class="account-form" autocomplete="on">
+          <h2 class="section-title">Contraseña</h2>
+          <!-- Dormant until Cuenta view (or recovery): type=password +
+               new-password in the always-present DOM poisons Mi lista login. -->
+          <div class="mylist-field">
+            <label for="account-password">Nueva contraseña</label>
+            <input
+              id="account-password"
+              name="new_password"
+              type="text"
+              required
+              maxlength="72"
+              autocomplete="off"
+              disabled
+              tabindex="-1"
+              placeholder="Mínimo 6 caracteres"
+            />
+          </div>
+          <div class="mylist-field">
+            <label for="account-password-confirm">Confirmar contraseña</label>
+            <input
+              id="account-password-confirm"
+              name="new_password_confirm"
+              type="text"
+              required
+              maxlength="72"
+              autocomplete="off"
+              disabled
+              tabindex="-1"
+              placeholder="Repetí la contraseña"
+            />
+          </div>
+          <button type="submit" class="primary" id="account-password-submit">
+            Cambiar contraseña
+          </button>
+          <p id="account-password-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="admin-panel" class="admin-panel" hidden>
+          <h2 class="section-title">Admin</h2>
+          <p class="meta">Panel interno — actividad anónima, usuarios y suscripciones.</p>
+          <div class="admin-ops">
+            <h3 class="admin-ops-title">Mercado</h3>
+            <p class="meta">
+              Busca precios en vivo en los súpers, uno por uno, para los productos que todavía no
+              tienen precio de hoy. Podés detenerlo en cualquier momento.
+            </p>
+            <div class="admin-refresh-actions">
+              <button
+                type="button"
+                class="ghost mylist-refresh-btn"
+                id="admin-stats-refresh"
+                title="Actualizar los precios de hoy producto por producto"
+                aria-busy="false"
+              >
+                <span class="mylist-refresh-spinner" aria-hidden="true"></span>
+                <span class="mylist-refresh-label">Actualizar precios</span>
+              </button>
+              <button type="button" class="ghost admin-refresh-stop" id="admin-refresh-stop" hidden>
+                Detener
+              </button>
+              <button
+                type="button"
+                class="ghost"
+                id="admin-refresh-bg"
+                title="Corre en el servidor cada 15 min; podés cerrar la pestaña. Te llega un push al terminar."
+              >
+                Segundo plano
+              </button>
+              <button type="button" class="ghost" id="admin-refresh-bg-cancel" hidden>
+                Cancelar segundo plano
+              </button>
+            </div>
+            <p class="meta admin-bg-status" id="admin-bg-status" role="status" aria-live="polite" hidden></p>
+            <div class="admin-refresh" id="admin-refresh-progress" hidden>
+              <div class="admin-refresh-head">
+                <span class="admin-refresh-count" id="admin-refresh-count">0 / 0</span>
+                <span class="admin-refresh-pct" id="admin-refresh-pct">0%</span>
+              </div>
+              <div
+                class="admin-refresh-track"
+                id="admin-refresh-track"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                aria-labelledby="admin-refresh-step"
+              >
+                <div class="admin-refresh-fill" id="admin-refresh-fill"></div>
+              </div>
+              <p class="admin-refresh-step" id="admin-refresh-step" role="status" aria-live="polite">
+                Preparando actualización…
+              </p>
+              <ul class="admin-refresh-log" id="admin-refresh-log"></ul>
+            </div>
+          </div>
+          <div class="admin-ops">
+            <h3 class="admin-ops-title">Web Push</h3>
+            <p class="meta">
+              Título y mensaje opcionales (también para «Push prueba» por usuario). Vacío = texto
+              por defecto. Enviar a todos alcanza solo usuarios con al menos un dispositivo push.
+            </p>
+            <div class="admin-push-fields">
+              <label for="admin-push-title">Título</label>
+              <input
+                id="admin-push-title"
+                type="text"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Prueba de alertas CanastaPY"
+              />
+              <label for="admin-push-body">Mensaje</label>
+              <textarea
+                id="admin-push-body"
+                maxlength="180"
+                rows="2"
+                placeholder="Mensaje de prueba desde Admin."
+              ></textarea>
+            </div>
+            <fieldset class="admin-push-scope" id="admin-push-scope">
+              <legend>Alcance del envío a todos</legend>
+              <label>
+                <input type="radio" name="admin-push-scope" value="all" checked />
+                Todos con dispositivo
+              </label>
+              <label>
+                <input type="radio" name="admin-push-scope" value="subscribers" />
+                Solo suscriptores activos
+              </label>
+            </fieldset>
+            <button type="button" class="ghost" id="admin-push-all">
+              Push prueba a todos
+            </button>
+          </div>
+          <div class="admin-tabs" role="tablist" aria-label="Secciones admin">
+            <button type="button" class="admin-tab" role="tab" data-admin-tab="activity" aria-selected="true">
+              Actividad
+            </button>
+            <button type="button" class="admin-tab" role="tab" data-admin-tab="users" aria-selected="false">
+              Usuarios
+            </button>
+            <button type="button" class="admin-tab" role="tab" data-admin-tab="subs" aria-selected="false">
+              Suscripciones
+            </button>
+          </div>
+          <p id="admin-status" class="status" role="status" aria-live="polite"></p>
+          <div id="admin-tab-activity" class="admin-tab-panel" role="tabpanel"></div>
+          <div id="admin-tab-users" class="admin-tab-panel" role="tabpanel" hidden></div>
+          <div id="admin-tab-subs" class="admin-tab-panel" role="tabpanel" hidden></div>
+        </div>
+      </section>
+
+      <section id="view-about" class="view" hidden>
+        <div class="about-lema">
+          <h1 class="about-lema-title">Nuestro propósito</h1>
+          <p class="about-lema-lead">
+            Transparencia de precios para que elegir bien sea más fácil.
+          </p>
+          <div class="about-prose">
+            <p>
+              CanastaPY nació para acercar la <strong>transparencia de costos</strong> a la gente:
+              ver, en un solo lugar, cuánto cobran los supermercados online por productos parecidos.
+            </p>
+            <p>
+              Creemos que cuando los precios son comparables, se fomenta una
+              <strong>competencia más justa</strong>. El consumidor final gana poder de decisión:
+              puede elegir mejor, gastar con más criterio y no depender de una sola góndola digital.
+            </p>
+            <p>
+              No somos un supermercado ni intermediamos compras. Solo reunimos precios públicos
+              publicados en las tiendas online, para que la información juegue a favor de quien
+              hace la compra del día a día.
+            </p>
+            <p class="about-closing">
+              Más claridad en el precio. Más libertad para elegir.
+            </p>
+            <p class="about-seo-link">
+              <a href="/comparador-precios-paraguay.html"
+                >Compará precios de la canasta en Paraguay</a
+              >
+            </p>
+            <p class="about-seo-link">
+              <button type="button" class="text-link-btn" data-view="disclaimer">
+                Descargo de responsabilidad
+              </button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-disclaimer" class="view" hidden>
+        <article class="disclaimer-doc">
+          <h1 class="disclaimer-title">Descargo de responsabilidad</h1>
+          <p class="disclaimer-lead">
+            Leé este aviso antes de usar CanastaPY. Al usar el sitio, aceptás estas condiciones de
+            información.
+          </p>
+          <p class="disclaimer-updated">Última actualización: 25 de julio de 2026.</p>
+
+          <h2>1. Qué es CanastaPY</h2>
+          <p>
+            CanastaPY es una herramienta <strong>informativa</strong> de comparación de precios. No
+            somos un supermercado, no vendemos productos, no procesamos pagos de compra ni
+            intermediamos pedidos entre vos y las tiendas.
+          </p>
+
+          <h2>2. Origen de los precios</h2>
+          <p>
+            Los precios y nombres de productos que mostramos provienen de
+            <strong>información publicada de forma pública</strong> en los sitios o canales online de
+            los supermercados. CanastaPY los consulta y organiza para facilitar la comparación. No
+            afirmamos tener un acuerdo comercial, afiliación ni representación de esas empresas,
+            salvo que se indique expresamente lo contrario.
+          </p>
+
+          <h2>3. Online no es lo mismo que el local</h2>
+          <p>
+            El precio en la tienda online puede
+            <strong>diferir del precio en el local físico</strong>, cambiar durante el día, depender
+            de stock, zona, promociones, membresías o condiciones del propio súper. Lo que ves en
+            CanastaPY refleja, en la medida de lo posible, lo publicado online al momento de la
+            consulta (o de la última actualización disponible), no una garantía de lo que pagarás en
+            caja.
+          </p>
+
+          <h2>4. Exactitud, coincidencias y errores</h2>
+          <p>
+            Hacemos un esfuerzo razonable por mostrar datos útiles, pero
+            <strong>no garantizamos</strong> exactitud, integridad, actualidad ni disponibilidad
+            continua del servicio. En particular:
+          </p>
+          <ul>
+            <li>
+              Un mismo producto puede tener nombres, presentaciones o códigos distintos entre
+              cadenas; la correspondencia entre ofertas puede ser aproximada.
+            </li>
+            <li>
+              Podés (y deberías) <strong>verificar en el sitio del súper</strong> antes de comprar.
+            </li>
+            <li>
+              Funciones como confirmación de coincidencia (“¿Es el mismo?”) y comentarios ayudan a
+              mejorar la calidad, pero no eliminan por completo posibles errores.
+            </li>
+          </ul>
+
+          <h2>5. Uso del servicio</h2>
+          <p>
+            CanastaPY se ofrece para uso personal e informativo. Queda a tu cargo cualquier decisión
+            de compra. No somos responsables por pérdidas, diferencias de precio, falta de stock,
+            demoras de las tiendas, ni por el uso que hagas de la información mostrada.
+          </p>
+
+          <h2>6. Marcas y nombres de supermercados</h2>
+          <p>
+            Los nombres, logos y marcas de terceros se usan solo para
+            <strong>identificar la fuente del precio</strong>. Pertenecen a sus respectivos
+            titulares. Su aparición en CanastaPY no implica patrocinio, aprobación ni vínculo
+            comercial.
+          </p>
+
+          <h2>7. Disponibilidad y límites técnicos</h2>
+          <p>
+            El servicio puede interrumpirse, limitarse o fallar en parte (por ejemplo si un súper no
+            responde, cambia su sitio o hay mantenimiento). Algunas consultas se cachean por poco
+            tiempo para no saturar los sitios de origen.
+          </p>
+
+          <h2>8. Cuentas, listas y datos</h2>
+          <p>
+            Si creás una cuenta o usás Mi lista, el tratamiento de esos datos se orienta a operar el
+            servicio (sesión, lista, soporte). No vendemos tu información con fines comerciales a
+            terceros. Para consultas sobre tus datos, usá el canal de Sugerencias o el contacto que
+            indiquemos en el sitio.
+          </p>
+
+          <h2>9. Propiedad de CanastaPY</h2>
+          <p>
+            La interfaz, el software y la forma de presentar las comparaciones son de CanastaPY. No
+            está permitido abusar del servicio (por ejemplo sobrecargarlo de forma automatizada) ni
+            presentar CanastaPY como si fuera un canal oficial de algún supermercado.
+          </p>
+
+          <h2>10. Contacto</h2>
+          <p>
+            Si encontrás un error de precio o de producto, o tenés un reclamo sobre el servicio,
+            escribinos por <strong>Sugerencias</strong> (botón en la app). Atenderemos de buena fe en
+            la medida de lo posible.
+          </p>
+
+          <p class="disclaimer-closing">
+            En resumen: CanastaPY te ayuda a orientar la compra con precios online públicos; la
+            decisión final y la verificación en el súper son tuyas.
+          </p>
+
+          <p class="disclaimer-nav">
+            <button type="button" class="nav-btn" data-view="home">Volver al inicio</button>
+            <button type="button" class="nav-btn" data-view="about">Propósito</button>
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-disclaimer">
+        Precios online pueden diferir del local. CanastaPY no es un supermercado ni intermediario de
+        compra.
+      </p>
+      <p class="foot-disclaimer-link">
+        <button type="button" class="text-link-btn" data-view="disclaimer">
+          Descargo de responsabilidad
+        </button>
+      </p>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navegación móvil" hidden>
+      <button type="button" class="mobile-bottom-nav-btn is-active" data-view="home" aria-current="page">
+        <span class="mobile-bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/></svg>
+        </span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="mobile-bottom-nav-btn" data-view="account">
+        <span class="mobile-bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-3.6 0-6.75 1.8-6.75 4.05V20h13.5v-1.7c0-2.25-3.15-4.05-6.75-4.05Z"/></svg>
+        </span>
+        <span>Cuenta</span>
+      </button>
+      <button type="button" class="mobile-bottom-nav-btn" id="mobile-nav-logout">
+        <span class="mobile-bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 17v-2h4v2h5V7h-5v2h-4V7H5v10h5Zm7-8v6h-3V9h3ZM7 9h3v6H7V9Z"/></svg>
+        </span>
+        <span>Salir</span>
+      </button>
+    </nav>
+
+    <button
+      type="button"
+      class="support-fab"
+      data-support-open
+      aria-label="Sugerencias"
+    >
+      <span class="support-fab-emoji" aria-hidden="true">💬</span>
+      <span class="support-fab-text">Sugerencias</span>
+    </button>
+
+    <div
+      class="support-overlay"
+      id="supportOverlay"
+      hidden
+      aria-hidden="true"
+    >
+      <div class="support-panel" role="dialog" aria-labelledby="supportTitle" aria-modal="true">
+        <div class="support-topbar">
+          <h2 id="supportTitle">Sugerencias</h2>
+          <button type="button" class="support-close" id="supportCloseBtn" aria-label="Cerrar">
+            &#10005;
+          </button>
+        </div>
+        <p class="support-hint">
+          Reportá errores o sugerencias. El mensaje llega al equipo de CanastaPY; no se muestra el
+          destinatario.
+        </p>
+        <form class="support-form" id="supportForm">
+          <label for="supportName">Tu nombre</label>
+          <input
+            id="supportName"
+            type="text"
+            maxlength="80"
+            required
+            autocomplete="name"
+            placeholder="Ej.: Ana"
+          />
+          <label for="supportEmail">Tu correo (para responderte)</label>
+          <input
+            id="supportEmail"
+            type="email"
+            maxlength="120"
+            required
+            autocomplete="email"
+            placeholder="tu@correo.com"
+          />
+          <label for="supportSubject">Asunto</label>
+          <input
+            id="supportSubject"
+            type="text"
+            maxlength="80"
+            required
+            placeholder="Ej.: precio incorrecto en Stock"
+          />
+          <label for="supportMessage">Mensaje</label>
+          <textarea
+            id="supportMessage"
+            maxlength="2000"
+            required
+            placeholder="Describí el problema o la sugerencia"
+          ></textarea>
+          <div
+            id="support-turnstile"
+            class="support-turnstile"
+            aria-label="Verificación de seguridad"
+          ></div>
+          <button type="submit" class="support-send" id="supportSendBtn">Enviar sugerencia</button>
+          <p class="support-status" id="supportStatus" aria-live="polite"></p>
+          <p class="support-note">
+            Puede tardar unos segundos. No compartimos el contacto del equipo en esta página.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div class="support-overlay chart-overlay" id="chartOverlay" hidden aria-hidden="true">
+      <div class="support-panel chart-panel" role="dialog" aria-labelledby="chartTitle" aria-modal="true">
+        <div class="support-topbar">
+          <h2 id="chartTitle">Evolución del precio</h2>
+          <button type="button" class="support-close" id="chartCloseBtn" aria-label="Cerrar">
+            &#10005;
+          </button>
+        </div>
+        <p id="chartSubtitle" class="support-hint"></p>
+        <div class="chart-controls">
+          <div class="range-tabs" id="chart-period" role="tablist" aria-label="Período">
+            <button type="button" class="range-tab active" data-period="day">Día</button>
+            <button type="button" class="range-tab" data-period="month">Mes</button>
+            <button type="button" class="range-tab" data-period="year">Año</button>
+          </div>
+        </div>
+        <div id="chart-summary" class="chart-summary" aria-live="polite"></div>
+        <div id="chart-canvas" class="chart-canvas"></div>
+        <p id="chart-tip" class="chart-tip" hidden></p>
+        <p id="chart-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Bienvenida / planes: se abre una sola vez por cuenta (welcome_seen_at en
+         user_prefs) y se puede reabrir con «Ver planes». El encabezado y los
+         botones los arma app.js según el estado real de la suscripción. -->
+    <div class="support-overlay welcome-overlay" id="welcomeOverlay" hidden aria-hidden="true">
+      <div
+        class="support-panel welcome-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="welcomeTitle"
+        aria-describedby="welcomeLede"
+      >
+        <div class="support-topbar welcome-topbar">
+          <p class="welcome-eyebrow" id="welcomeEyebrow">CanastaPY</p>
+          <button type="button" class="support-close" id="welcomeCloseBtn" aria-label="Cerrar">
+            &#10005;
+          </button>
+        </div>
+        <h2 id="welcomeTitle" class="welcome-title">Bienvenido a CanastaPY</h2>
+        <p id="welcomeLede" class="welcome-lede"></p>
+
+        <div class="welcome-table-wrap">
+          <table class="welcome-table">
+            <caption class="sr-only">
+              Comparación de lo que incluye el plan gratis y Pro (la prueba de 30 días desbloquea Pro)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="welcome-feature-col">Qué incluye</th>
+                <th scope="col" class="welcome-plan-col">
+                  <span class="welcome-plan-name">Gratis</span>
+                  <span class="welcome-plan-price">Gs 0</span>
+                </th>
+                <th scope="col" class="welcome-plan-col welcome-plan-pro">
+                  <span class="welcome-plan-name">Pro</span>
+                  <span class="welcome-plan-price" id="welcomeProPrice">Gs 25.000/mes</span>
+                  <span class="welcome-plan-trial-note">Prueba 30 días = Pro</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  Comparar precios entre súpers
+                  <span class="welcome-feature-note">Buscador, ficha de producto e historial</span>
+                </th>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Mi lista de productos
+                  <span class="welcome-feature-note">Cuántos productos podés seguir</span>
+                </th>
+                <td><span class="welcome-val">30</span></td>
+                <td><span class="welcome-val welcome-val-strong">60</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Factura: comparación y ahorro
+                  <span class="welcome-feature-note"
+                    >Subí el ticket del súper, cruzamos ítems con precios online y te mostramos
+                    cuánto podrías haber ahorrado</span
+                  >
+                </th>
+                <td><span class="welcome-no" role="img" aria-label="No incluido">✕</span></td>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Avisos de suba y baja al celular
+                  <span class="welcome-feature-note">Notificación push cuando cambia un precio de tu lista</span>
+                </th>
+                <td><span class="welcome-no" role="img" aria-label="No incluido">✕</span></td>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Desde qué cambio te avisamos
+                  <span class="welcome-feature-note">Sensibilidad de la alerta</span>
+                </th>
+                <td><span class="welcome-val welcome-val-dim">—</span></td>
+                <td><span class="welcome-val welcome-val-strong">3, 5, 10 o 15%</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Historial de alertas
+                  <span class="welcome-feature-note">Pestaña Notificaciones con todo lo que te avisamos</span>
+                </th>
+                <td><span class="welcome-no" role="img" aria-label="No incluido">✕</span></td>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Avisos en varios dispositivos
+                  <span class="welcome-feature-note">Celular, tablet y compu con la misma cuenta</span>
+                </th>
+                <td><span class="welcome-no" role="img" aria-label="No incluido">✕</span></td>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Pausar y reanudar los avisos
+                  <span class="welcome-feature-note">Silenciá sin perder tu lista</span>
+                </th>
+                <td><span class="welcome-no" role="img" aria-label="No incluido">✕</span></td>
+                <td><span class="welcome-yes" role="img" aria-label="Incluido">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="welcome-fineprint">
+          La prueba de 30 días desbloquea <strong>Pro</strong> (sin tarjeta). Cuando termina, los
+          avisos y el análisis de factura se pausan hasta que actives Pro: tu lista, el buscador y el
+          historial siguen gratis. Por ahora Pro se activa con una transferencia Ueno al alias que
+          ves en Notificaciones; lo habilitamos al verificar el comprobante.
+        </p>
+
+        <div class="welcome-actions" id="welcomeActions"></div>
+        <p id="welcomeStatus" class="welcome-status meta" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div
+      id="installPrompt"
+      class="install-prompt"
+      hidden
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="installPromptTitle"
+      aria-describedby="installPromptDesc"
+    >
+      <div class="install-prompt-inner">
+        <img
+          class="install-prompt-icon"
+          src="/img/favicon-192.png?v=7"
+          alt=""
+          width="48"
+          height="48"
+          decoding="async"
+        />
+        <div class="install-prompt-copy">
+          <p id="installPromptTitle" class="install-prompt-title">Instalá CanastaPY</p>
+          <p id="installPromptDesc" class="install-prompt-desc">Acceso rápido como app</p>
+        </div>
+        <div class="install-prompt-actions">
+          <button type="button" class="primary" id="installPromptInstall">Instalar</button>
+          <button type="button" class="ghost" id="installPromptDismiss">Ahora no</button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="disclaimerGate"
+      class="disclaimer-gate"
+      aria-hidden="false"
+    >
+      <div
+        class="disclaimer-gate-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="disclaimerGateTitle"
+        aria-describedby="disclaimerGateSummary"
+        tabindex="-1"
+      >
+        <div class="disclaimer-gate-brand">
+          <img
+            id="disclaimerGateLogo"
+            class="disclaimer-gate-logo"
+            width="160"
+            height="80"
+            alt="CanastaPY"
+            decoding="async"
+          />
+        </div>
+        <h2 id="disclaimerGateTitle" class="disclaimer-gate-title">
+          Descargo de responsabilidad
+        </h2>
+        <p id="disclaimerGateSummary" class="disclaimer-gate-summary">
+          Herramienta <strong>informativa</strong> de precios online públicos. Pueden diferir
+          del local o cambiar. Verificá en el súper antes de comprar. Al continuar, aceptás el
+          descargo.
+        </p>
+        <div class="disclaimer-gate-actions">
+          <button type="button" class="primary" id="disclaimerGateAccept">Aceptar</button>
+          <button type="button" class="ghost" id="disclaimerGateReadFull">Leer completo</button>
+        </div>
+      </div>
+    </div>
+    <script src="/disclaimer-boot.js?v=8"></script>
+
+    <!-- Turnstile + Supabase CDN load on demand from turnstile.js / auth.js -->
+    <script src="/app.js?v=220" type="module"></script>
+  </body>
+</html>

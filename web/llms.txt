@@ -1,0 +1,38 @@
+# CanastaPY
+
+> Comparador de precios online de supermercados en Paraguay.
+> Sitio: https://canastapy.com/
+
+## Qué es
+CanastaPY es una herramienta gratuita (sin registro ni publicidad) para buscar un producto
+y comparar precios en supermercados online de Paraguay.
+
+## Supermercados que compara
+- Superseis
+- Stock
+- Casa Rica
+- Fortis
+- Areté
+- San Cayetano
+- Supermas
+- Los Jardines
+- Biggie
+- Salemma
+
+## Cómo usarlo
+1. Entrá a https://canastapy.com/
+2. Buscá un producto (ej. leche, yerba, arroz) o subí una foto del envase
+3. Elegí el ítem y compará precios entre súpers
+4. Opcional: armá una lista y calculá totales por supermercado
+5. En Mercado: tendencias de precios de la canasta básica
+
+## Para quién
+Personas en Paraguay que quieren ahorrar en la compra del súper online.
+
+## Contacto / aportes
+- Sugerencias: formulario en el sitio
+- Aportes (café): desde el sitio, transferencia SIPAP a Ueno
+
+## Enlaces
+- Home: https://canastapy.com/
+- Sitemap: https://canastapy.com/sitemap.xml
